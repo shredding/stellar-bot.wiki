@@ -38,9 +38,10 @@ class YourAdapter extends EventEmitter {
     })
 
     // Do something to get incoming balance requests
-    const balance = await this.requestBalance(ADAPTER, uniqueUserIdEgUsername)
-    // Do something with the balance
-    reportBalanceToUser(uniqueUserIdEgUsername, balance)
+    myApi.on('somethingThatTriggerBalanceRequest', async (something) => {
+        const balance = await this.requestBalance(ADAPTER, uniqueUserIdEgUsername)
+        // report balance to user ...
+    })
   }
 
   async onTransfer (sourceAccount, targetAccount, amount) {
