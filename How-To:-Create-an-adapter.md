@@ -28,7 +28,13 @@ class YourAdapter extends EventEmitter {
 
     // Do something to get incoming withdrawal requests
     myApi.on('somethingThatTriggersWithdrawals', (something) => {
-        this.receiveWithdrawalRequest(ADAPTER, uniqueUserIdEgUsername, publicKey, address, someUniqueHash)
+        this.receiveWithdrawalRequest({
+             adapter: ADAPTER,
+             uniqueId: something.uniqueUserIdEgUsername,
+             amount: '12.12',
+             address: something.aStellarPublicKey,
+             hash: something.somethingUniquePerWithdrawalMayBeAUUID4
+        })
     })
 
     // Do something to get incoming balance requests
