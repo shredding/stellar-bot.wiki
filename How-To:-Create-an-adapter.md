@@ -1,0 +1,84 @@
+# Creating an adapter
+
+An adapter is some external application from where you want to tipp. It's remarkably easy to integrate your app.
+
+## Setup
+
+Create a class `YourAdapter` that should look like this:
+
+```js
+class YourAdapter extends EventEmitter {
+
+  constructor (config) {
+    super()
+    
+    const ADAPTER = 'yourAdapter'
+    // Do something to get incoming tipps (listen to api events, set up an http server, whatever ...
+    const something = getTips()
+    if (doesContainTip(something) {
+        this.receivePotentialTip({
+            adapter: ADAPTER,
+            sourceId: uniqueUserIdEgUsername,
+            amount: paymentAsString,
+            targetId: uniqueUserIdEgUsername
+            somethingYouWantToHaveAvailableInTheHooks: foo
+        })
+    }
+
+    // Do something to get incoming withdrawal requests
+    const somethingElse = getWithdrawals()
+    this.receiveWithdrawalRequest(ADAPTER, uniqueUserIdEgUsername, publicKey, address, someUniqueHash)
+
+    // Do something to get incoming balance requests
+    const balance = await this.requestBalance(ADAPTER, uniqueUserIdEgUsername)
+    // Do something with the balance
+    reportBalanceToUser(uniqueUserIdEgUsername, balance)
+  }
+
+  async onTransfer (sourceAccount, targetAccount, amount) {
+    // This function will be called when an account (see `src/models/account`) transfers money to someone else 
+  }
+
+  async onDeposit (sourceAccount, amount) {
+    // This function will be called when an account (see `src/models/account`) deposits money
+  }
+
+  async onTipWithInsufficientBalance (potentialTip, amount) {
+    // Someone wanted to tip but did not have the sufficient amount.
+    // Potential tip is the object you pushed into the `receivePotentialTip` function.
+  }
+
+  async onTipTransferFailed (potentialTip, amount) {
+    // This is the fallback function when an unknown error occured on a tip.
+  }
+
+  async onTipReferenceError (potentialTip, amount) {
+    // Called when someone tips herself.
+  }
+
+  async onTip (potentialTip, amount) {
+    // A tip has taken place.
+  }
+
+  // *** +++ Withdrawael Hook Functions +
+  async onWithdrawalReferenceError (uniqueId, extractAddress, amount, hash) {
+    // Someone wanted to donate to the deposit address
+  }
+
+  async onWithdrawalDestinationAccountDoesNotExist (uniqueId, extractAddress, amount, hash) {
+    // Foreign account didn't exist.
+  }
+
+  async onWithdrawalFailedWithInsufficientBalance (uniqueId, extractAddress, amount, hash) {
+    // Someone wanted to withdraw more then she got.
+  }
+
+  async onWithdrawalSubmissionFailed (uniqueId, extractAddress, amount, hash) {
+    // Withdrawal failed for unknown reason (e.g. horizon is down)
+  }
+
+  async onWithdrawal (uniqueId, extractAddress, amount, hash) {
+    // A withdrawal has taken place.
+  }
+}
+```
