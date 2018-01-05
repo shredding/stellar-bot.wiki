@@ -14,20 +14,22 @@ class YourAdapter extends EventEmitter {
     
     const ADAPTER = 'yourAdapter'
     // Do something to get incoming tipps (listen to api events, set up an http server, whatever ...
-    const something = getTips()
-    if (doesContainTip(something) {
-        this.receivePotentialTip({
-            adapter: ADAPTER,
-            sourceId: uniqueUserIdEgUsername,
-            amount: paymentAsString,
-            targetId: uniqueUserIdEgUsername
-            somethingYouWantToHaveAvailableInTheHooks: foo
-        })
-    }
+    myApi.on('somethingThatTriggersTip', (something) => {
+        if (somethingContainsTip(something) {
+            this.receivePotentialTip({
+                adapter: ADAPTER,
+                sourceId: something.uniqueUserIdEgUsername,
+                amount: something.paymentAsString,
+                targetId: something.uniqueUserIdEgUsername
+                somethingYouWantToHaveAvailableInTheHooks: something
+            })
+        }
+    })
 
     // Do something to get incoming withdrawal requests
-    const somethingElse = getWithdrawals()
-    this.receiveWithdrawalRequest(ADAPTER, uniqueUserIdEgUsername, publicKey, address, someUniqueHash)
+    myApi.on('somethingThatTriggersWithdrawals', (something) => {
+        this.receiveWithdrawalRequest(ADAPTER, uniqueUserIdEgUsername, publicKey, address, someUniqueHash)
+    })
 
     // Do something to get incoming balance requests
     const balance = await this.requestBalance(ADAPTER, uniqueUserIdEgUsername)
@@ -61,6 +63,11 @@ class YourAdapter extends EventEmitter {
   }
 
   // *** +++ Withdrawael Hook Functions +
+
+  async onWithdrawalInvalidAddress (uniqueId, address ,amount, hash) {
+    // Someone has given an invalid withdrawal address
+  }
+
   async onWithdrawalReferenceError (uniqueId, extractAddress, amount, hash) {
     // Someone wanted to donate to the deposit address
   }
