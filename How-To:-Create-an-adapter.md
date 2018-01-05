@@ -10,7 +10,7 @@ Create a class `YourAdapter` that should look like this:
 class YourAdapter extends EventEmitter {
 
   constructor (config) {
-    super()
+    super(config)
     
     const ADAPTER = 'yourAdapter'
     // Do something to get incoming tipps (listen to api events, set up an http server, whatever ...
