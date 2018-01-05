@@ -82,3 +82,9 @@ class YourAdapter extends EventEmitter {
   }
 }
 ```
+
+That's basically all that you need. You need to create a few listeners and forward it to the Adapter Interface and do something on the callback hooks.
+
+Now open `app.js` and add a fresh instance of your adapter to the adapter array.
+
+You're done.
