@@ -99,6 +99,14 @@ class YourAdapter extends EventEmitter {
 
 That's basically all that you need. You need to create a few listeners and forward it to the Adapter Interface and do something on the callback hooks.
 
+Note: If you prefer events instead of hooks, you are free to do so. Every hook emits an event by default:
+
+```js
+this.on('withdrawalSubmissionFailed', (uniqueId, extractAddress, amount, hash) => {
+
+})
+```
+
 Now open `app.js` and add a fresh instance of your adapter to the adapter array.
 
 You're done.
