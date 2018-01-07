@@ -12,7 +12,10 @@ class YourAdapter extends EventEmitter {
   constructor (config) {
     super(config)
     
-    const ADAPTER = 'yourAdapter'
+    // this is how your adapter is referenced throughout the app
+    // if users wanna deposit they must do so with a memo id of adapter/somethinguniqueforexampletheusername
+    this.name = 'adapter'
+    
     // Do something to get incoming tipps (listen to api events, set up an http server, whatever ...
     myApi.on('somethingThatTriggersTip', (something) => {
         if (somethingContainsTip(something) {
