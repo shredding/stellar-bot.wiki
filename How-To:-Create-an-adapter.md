@@ -47,10 +47,6 @@ class YourAdapter extends EventEmitter {
     })
   }
 
-  async onTransfer (sourceAccount, targetAccount, amount) {
-    // This function will be called when an account (see `src/models/account`) transfers money to someone else 
-  }
-
   async onDeposit (sourceAccount, amount) {
     // This function will be called when an account (see `src/models/account`) deposits money
   }
