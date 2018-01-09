@@ -24,7 +24,8 @@ class YourAdapter extends EventEmitter {
                 sourceId: something.uniqueUserIdEgUsername,
                 amount: something.paymentAsString,
                 targetId: something.uniqueUserIdEgUsername
-                somethingYouWantToHaveAvailableInTheHooks: something
+                somethingYouWantToHaveAvailableInTheHooks: something,
+                hash: something.somethingUniquePerSourceAccountMaybeCommentId
             })
         }
     })
